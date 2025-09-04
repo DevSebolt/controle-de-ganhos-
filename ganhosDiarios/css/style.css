@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Fundo geral */
+body {
+  position: relative;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.fundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 200px); /* ajuste conforme altura do header */
+  background: url("../img/imagemMoto-para-body.jpg") no-repeat center center;
+  background-size: cover;
+  z-index: -2;
+  margin-top: 200px; /** altura do header, ajuste se necessário */
+}
+
+/* Camada escura por cima do fundo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 12px;
+  background: url("../img/moto-imageheader.avif") no-repeat center center;
+  background-size: cover;
+  position: relative;
+  margin-bottom: 9px;
+  animation: fadeZoom 1.5s ease-out forwards;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  border-radius: 12px;
+}
+
+header h1 {
+  position: relative;
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: textFade 2s ease-in forwards;
+}
+
+/* CONTAINER GERAL */
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: slideUp 1.2s ease-out forwards;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px;
+  min-width: 180px;
+  margin-bottom: 10px;
+}
+
+.campo-form label {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  color: #fff;
+}
+/* FORMULÁRIO */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+
+
+form input, form select, form button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+form input, form select {
+  flex: 1 1 180px;
+}
+
+form button {
+  background: #e50914; /* vermelho estilo corrida */
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #ff1c29;
+  transform: scale(1.05);
+}
+
+/* TABELA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  animation: slideUp 1.5s ease-out forwards;
+}
+
+thead {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+thead th {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+tbody td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeZoom {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes textFade {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* Responsividade para telas menores */
+@media (max-width: 700px) {
+  .container {
+    max-width: 98vw;
+    padding: 10px;
+  }
+
+  form {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .campo-form {
+    min-width: 100%;
+    margin-bottom: 12px;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+    width: 100%;
+  }
+
+  thead tr {
+    display: none;
+  }
+
+  tbody td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+
+  tbody td:before {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #e50914;
+    content: attr(data-label);
+  }
+}
+

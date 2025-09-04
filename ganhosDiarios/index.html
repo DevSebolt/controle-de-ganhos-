@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Ganhos</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1> Controle Diário de Corridas</h1>
+  </header>
+
+  <div class="fundo"></div>
+  
+  <form id="form">
+     <input type="text" id="usuario" placeholder="Usuário" required>
+    <label for="data"></label>
+    <input type="date" id="data" required title="Selecione a data" placeholder="Selecione a data">
+    
+    <label for="forma"></label>
+    <select id="forma" required title="Selecione a forma de ganho">
+      <option value="" disabled selected>Forma de Ganho</option>
+      <option value="Uber">Uber</option>
+      <option value="99">99</option>
+      <option value="Ifood">iFood</option>
+      <option value="Caixinha">Caixinha</option>
+      <option value="Caixinha+uber">Caixinha+uber</option>
+    </select>
+    
+    <input type="number" id="ganho" placeholder="Ganhos (R$)" step="0.01" required>
+    <input type="number" id="gasto" placeholder="Gastos (R$)" step="0.01" required>
+    
+    <button type="submit">Adicionar</button>
+  </form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Usuário</th>
+      <th>Data</th>
+      <th>Forma de Ganho</th>
+      <th>Ganhos</th>
+      <th>Gastos</th>
+      <th>Saldo</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody id="tabela"></tbody>
+</table>
+
+<script src="js/script.js"></script>
+</body>
+</html>
